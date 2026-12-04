@@ -80,6 +80,12 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  if (radialMenu) {
+    radialMenu.addEventListener("pointerdown", (e) => {
+      e.stopPropagation();
+    });
+  }
+
   prefectures.forEach((prefecture) => {
     prefecture.style.fill = "#ffffff";
     prefecture.style.fillOpacity = "0";
@@ -183,6 +189,14 @@ window.addEventListener("DOMContentLoaded", () => {
       applySelectionHighlight(liveSelected);
     });
 
+    window.addEventListener("pointercancel", () => {
+      dragStarted = false;
+      isDraggingSelection = false;
+      currentSelectionRect = null;
+      selectionBox.style.display = "none";
+      clearSelectionHighlight();
+    });
+
     window.addEventListener("pointerup", (e) => {
       if (!dragStarted) return;
 
@@ -204,6 +218,9 @@ window.addEventListener("DOMContentLoaded", () => {
       if (selectedPrefectures.length > 0) {
         activePrefecture = null;
         suppressNextDocumentClick = true;
+        setTimeout(() => {
+          suppressNextDocumentClick = false;
+        }, 300);
         openRadialMenu(e.clientX, e.clientY, "");
       }
     });
